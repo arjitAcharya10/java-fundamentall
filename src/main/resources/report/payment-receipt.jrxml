@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="payment_account"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="20"
+        bottomMargin="20">
+
+    <field name="paymentId" class="java.lang.Integer"/>
+    <field name="customerName" class="java.lang.String"/>
+    <field name="customerUniqueId" class="java.lang.String"/>
+    <field name="balance" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="160">
+
+            <staticText>
+                <reportElement x="50" y="10" width="455" height="35"/>
+                <textElement textAlignment="Center">
+                    <font size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[WALLET ACCOUNT REPORT]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="50" y="65" width="150" height="25"/>
+                <text><![CDATA[Payment ID:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="200" y="65" width="250" height="25"/>
+                <textFieldExpression><![CDATA[$F{paymentId}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="50" y="95" width="150" height="25"/>
+                <text><![CDATA[Customer Name:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="200" y="95" width="250" height="25"/>
+                <textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="50" y="125" width="150" height="25"/>
+                <text><![CDATA[Customer ID:]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="200" y="125" width="250" height="25"/>
+                <textFieldExpression><![CDATA[$F{customerUniqueId}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <detail>
+        <band height="70">
+
+            <staticText>
+                <reportElement x="50" y="10" width="150" height="30"/>
+                <textElement>
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Wallet Balance:]]></text>
+            </staticText>
+
+            <textField pattern="#,##0.00">
+                <reportElement x="200" y="10" width="250" height="30"/>
+                <textElement>
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{balance}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>

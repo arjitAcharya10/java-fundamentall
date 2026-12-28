@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="customer_registration"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="30"
+        bottomMargin="30">
+
+    <field name="customerId" class="java.lang.Integer"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="email" class="java.lang.String"/>
+    <field name="phone" class="java.lang.String"/>
+    <field name="address" class="java.lang.String"/>
+    <field name="gender" class="java.lang.String"/>
+    <field name="dateOfBirth" class="java.time.LocalDate"/>
+
+    <title>
+        <band height="120">
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="35"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[COSMOTECH INTERNATIONAL]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="0" y="55" width="555" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="15" isBold="true"/>
+                </textElement>
+                <text><![CDATA[CUSTOMER REGISTRATION REPORT]]></text>
+            </staticText>
+
+            <line>
+                <reportElement x="20" y="100" width="515" height="1"/>
+            </line>
+        </band>
+    </title>
+
+    <detail>
+        <band height="300">
+
+            <staticText>
+                <reportElement x="20" y="15" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Customer ID]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="180" y="15" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{customerId}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="50" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Full Name]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="180" y="50" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="85" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Email Address]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="180" y="85" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="120" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Mobile Number]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="180" y="120" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="155" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Address]]></text>
+            </staticText>
+            <textField textAdjust="StretchHeight">
+                <reportElement x="180" y="155" width="350" height="40"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="205" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Gender]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="180" y="205" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{gender}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="20" y="240" width="150" height="25"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Date of Birth]]></text>
+            </staticText>
+            <textField pattern="dd-MM-yyyy">
+                <reportElement x="180" y="240" width="350" height="25"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{dateOfBirth}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="35">
+            <line>
+                <reportElement x="20" y="2" width="515" height="1"/>
+            </line>
+            <staticText>
+                <reportElement x="20" y="10" width="400" height="20"/>
+                <textElement>
+                    <font size="8" isItalic="true"/>
+                </textElement>
+                <text><![CDATA[This document confirms successful customer registration.]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="470" y="10" width="65" height="20"/>
+                <textElement textAlignment="Right">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

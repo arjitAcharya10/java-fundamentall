@@ -1,0 +1,98 @@
+<mjml>
+    <mj-head>
+        <mj-title>Customer Registration Successful</mj-title>
+        <mj-preview>Welcome to Cosmotech International!</mj-preview>
+
+        <mj-attributes>
+            <mj-all font-family="Arial, Helvetica, sans-serif"/>
+            <mj-text
+                    font-size="15px"
+                    color="#333333"
+                    line-height="24px"
+            />
+            <mj-section padding="0"/>
+        </mj-attributes>
+
+        <mj-breakpoint width="480px"/>
+    </mj-head>
+
+    <mj-body background-color="#f4f6f8" width="600px">
+
+        <mj-section background-color="#172554" padding="25px 15px">
+            <mj-column>
+                <mj-text
+                        align="center"
+                        color="#ffffff"
+                        font-size="22px"
+                        font-weight="bold"
+                >
+                    COSMOTECH INTERNATIONAL
+                </mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-section background-color="#ffffff" padding="30px 20px">
+            <mj-column>
+
+                <mj-text
+                        font-size="23px"
+                        font-weight="bold"
+                        color="#172554"
+                >
+                    Welcome, {{customerName}}!
+                </mj-text>
+
+                <mj-text>
+                    Your customer registration was successful.
+                    We are happy to have you with us.
+                </mj-text>
+
+                <mj-divider border-color="#eeeeee" padding="15px 0"/>
+
+                <mj-text font-size="17px" font-weight="bold">
+                    Registration Details
+                </mj-text>
+
+                <mj-text>
+                    <strong>Customer ID:</strong> {{customerId}}
+                </mj-text>
+
+                <mj-text>
+                    <strong>Email:</strong> {{customerEmail}}
+                </mj-text>
+
+                <mj-text>
+                    <strong>Phone:</strong> {{customerPhone}}
+                </mj-text>
+
+                <mj-text>
+                    <strong>Address:</strong> {{customerAddress}}
+                </mj-text>
+
+                <mj-text>
+                    Please find your registration document attached.
+                </mj-text>
+
+                <mj-spacer height="15px"/>
+
+                <mj-text>
+                    Thank you for choosing Cosmotech International.
+                </mj-text>
+
+            </mj-column>
+        </mj-section>
+
+        <mj-section background-color="#f4f6f8" padding="15px">
+            <mj-column>
+                <mj-text
+                        align="center"
+                        font-size="12px"
+                        color="#777777"
+                >
+                    © Cosmotech International. All rights reserved.
+                </mj-text>
+            </mj-column>
+        </mj-section>
+
+    </mj-body>
+</mjml>

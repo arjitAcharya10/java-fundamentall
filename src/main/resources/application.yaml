@@ -1,0 +1,53 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/newdb
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    generate-ddl: false
+    hibernate:
+      ddl-auto: none
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/changelog-master.yaml
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: rajuacharya260@gmail.com
+    password: iboc ozpu ilnk pcro
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+jwt:
+  secret: ${JWT_SECRET:VGhpc0lzQVNlY3VyZVNlY3JldEtleUZvck15UGF5bWVudFNlcnZpY2UxMjM0NTY3OA==}
+
+payment:
+  esewa:
+    product-code: ${ESEWA_PRODUCT_CODE:EPAYTEST}
+    secret-key: ${ESEWA_SECRET_KEY}
+    payment-url: https://rc-epay.esewa.com.np/api/epay/main/v2/form
+    status-url: https://rc.esewa.com.np/api/epay/transaction/status/
+    success-url: ${ESEWA_SUCCESS_URL:http://localhost:8081/api/payment/esewa/success}
+    failure-url: ${ESEWA_FAILURE_URL:http://localhost:8081/api/payment/esewa/failure}
