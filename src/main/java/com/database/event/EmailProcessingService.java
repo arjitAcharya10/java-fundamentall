@@ -2,15 +2,15 @@ package com.database.event;
 
 import com.database.common.service.MailService;
 import com.database.common.service.impl.EmailTemplateService;
-import com.database.dto.SendEmailRequest.SendEmailRequest;
+import com.database.common.dto.SendEmailRequest;
 import com.database.entity.EmailLog;
 import com.database.enums.EmailStatus;
 import com.database.repository.EmailLogRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 
 @Service
@@ -23,10 +23,10 @@ public class EmailProcessingService {
     private final EmailSettingsService emailSettingsService;
     private final EmailTemplateService emailTemplateService;
 
-    @Async("emailExecutor")
+    @Async("emailExecutor") //The application starts the task and continues its work without waiting for that task to complete.
+    @Transactional
     public void processEmail(Integer emailLogId) {
-
-        EmailLog emailLog = emailLogRepository.findByIdWithCustomer(emailLogId)
+        EmailLog emailLog = emailLogRepository.findWithCustomerById(emailLogId)
                 .orElseThrow(() -> new RuntimeException("Email log not found"));
 
         try {
@@ -55,7 +55,7 @@ public class EmailProcessingService {
         int maxRetries = emailSettingsService.getMaxRetries();
         int retryDelaySeconds = emailSettingsService.getRetryDelaySeconds();
         if (isRetryable(exception)
-                && emailLog.getRetryCount() < maxRetries) {
+                && emailLog.getRetryCount() < maxRetries) { //no max reply then go to retry set otherwise failed
             emailLog.setRetryCount(emailLog.getRetryCount() + 1);
             emailLog.setStatus(EmailStatus.RETRY);
             emailLog.setNextRetryAt(Instant.now().plusSeconds(retryDelaySeconds));

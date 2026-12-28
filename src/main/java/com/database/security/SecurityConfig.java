@@ -1,8 +1,8 @@
 package com.database.security;
 
 
-import com.database.common.CorsConfiguration;
-import com.database.common.PrivateUrls;
+import com.database.common.config.CorsConfiguration;
+import com.database.common.constant.PrivateUrls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

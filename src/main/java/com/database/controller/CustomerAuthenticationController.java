@@ -1,8 +1,8 @@
 package com.database.controller;
 
-import com.database.common.ApiResponse;
-import com.database.dto.AuthenticateUserRequest;
-import com.database.dto.LogOutRequest;
+import com.database.common.util.ApiResponse;
+import com.database.dto.user.AuthenticateUserRequest;
+import com.database.dto.user.LogOutRequest;
 import com.database.service.CustomerAuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;

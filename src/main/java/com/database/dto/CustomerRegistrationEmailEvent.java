@@ -1,4 +1,6 @@
 package com.database.dto;
 
-public record CustomerRegistrationEmailEvent(Integer customerId) {
+import java.io.Serializable;
+
+public record CustomerRegistrationEmailEvent(Integer emailLogId) {
 }

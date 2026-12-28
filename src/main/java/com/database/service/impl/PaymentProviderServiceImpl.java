@@ -1,13 +1,12 @@
 package com.database.service.impl;
 
-import com.database.common.ApiResponse;
-import com.database.common.ResponseUtil;
-import com.database.common.WebHookSender;
-import com.database.dto.UpdatePaymentProviderRequest;
+import com.database.common.util.ApiResponse;
+import com.database.common.util.ResponseUtil;
+import com.database.common.util.WebHookSender;
+import com.database.dto.payment.UpdatePaymentProviderRequest;
 import com.database.entity.PaymentProvider;
 import com.database.repository.PaymentProviderRepository;
 import com.database.service.PaymentProviderService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -23,8 +22,7 @@ public class PaymentProviderServiceImpl implements PaymentProviderService {
 
     @Override
     public ApiResponse<?> updatePaymentProvider(UpdatePaymentProviderRequest request) {
-        PaymentProvider paymentProvider =
-                paymentProviderRepository.findByUniqueId(request.getUniqueId());
+        PaymentProvider paymentProvider = paymentProviderRepository.findByUniqueId(request.getUniqueId());
         if (paymentProvider == null) {
             throw new RuntimeException("Payment provider not found");
         }

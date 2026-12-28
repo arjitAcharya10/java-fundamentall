@@ -1,8 +1,8 @@
 package com.database.common.service.impl;
 
 import com.database.common.service.MailService;
-import com.database.dto.SendEmailRequest.SendEmailRequest;
-import com.database.dto.SendEmailRequest.SendEmailRequestJasper;
+import com.database.common.dto.SendEmailRequest;
+import com.database.common.dto.SendEmailRequestJasper;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;

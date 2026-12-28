@@ -42,12 +42,3 @@ springdoc:
 
 jwt:
   secret: ${JWT_SECRET:VGhpc0lzQVNlY3VyZVNlY3JldEtleUZvck15UGF5bWVudFNlcnZpY2UxMjM0NTY3OA==}
-
-payment:
-  esewa:
-    product-code: ${ESEWA_PRODUCT_CODE:EPAYTEST}
-    secret-key: ${ESEWA_SECRET_KEY}
-    payment-url: https://rc-epay.esewa.com.np/api/epay/main/v2/form
-    status-url: https://rc.esewa.com.np/api/epay/transaction/status/
-    success-url: ${ESEWA_SUCCESS_URL:http://localhost:8081/api/payment/esewa/success}
-    failure-url: ${ESEWA_FAILURE_URL:http://localhost:8081/api/payment/esewa/failure}

@@ -1,8 +1,8 @@
 package com.database.controller;
 
-import com.database.dto.CreatePaymentRequest;
-import com.database.dto.DeductedPaymentRequest;
-import com.database.entity.Payment;
+import com.database.common.util.ApiResponse;
+import com.database.dto.user.CreatePaymentRequest;
+import com.database.dto.payment.DeductedPaymentRequest;
 import com.database.service.PaymentHelperService;
 import com.database.service.PaymentService;
 import jakarta.validation.Valid;
@@ -23,13 +23,13 @@ public class PaymentController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Payment> createPayment(@Valid @RequestBody CreatePaymentRequest request) {
+    public ResponseEntity<ApiResponse<?>> createPayment(@Valid @RequestBody CreatePaymentRequest request) {
         PaymentService service = paymentServiceHelper.getPaymentService(request.getTransferType(), request.getBalance());
         return ResponseEntity.ok(service.createPayment(request));
     }
 
     @PostMapping("/deduct")
-    public ResponseEntity<Payment> deductPayment(@RequestBody DeductedPaymentRequest request) {
+    public ResponseEntity<ApiResponse<?>> deductPayment(@RequestBody DeductedPaymentRequest request) {
         PaymentService service = paymentServiceHelper.getPaymentService(request.getTransferType(), request.getBalance());
         return ResponseEntity.ok(service.deductPayment(request));
     }

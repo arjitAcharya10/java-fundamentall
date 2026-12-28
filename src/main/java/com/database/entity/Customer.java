@@ -1,6 +1,5 @@
 package com.database.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import jakarta.persistence.*;
@@ -30,10 +29,10 @@ public class Customer {
     @Column(name = "phone", length = 15)
     private String phone;
 
-    @Column(name = "password", nullable = false, length = 255)
+    @Column(name = "password", nullable = false)
     private String password;
 
-    @Column(name = "address", length = 255)
+    @Column(name = "address")
     private String address;
 
     @Column(name = "gender", length = 10)
@@ -49,6 +48,5 @@ public class Customer {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "customer")
-    @JsonIgnore
     private List<Payment> payments;
 }

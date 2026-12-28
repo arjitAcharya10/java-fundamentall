@@ -58,20 +58,4 @@ public class EmailLog {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
-
-    @PrePersist
-    public void onCreate() {
-        Instant now = Instant.now();
-        createdAt = now;
-        updatedAt = now;
-
-        if (retryCount == null) {
-            retryCount = 0;
-        }
-    }
-
-    @PreUpdate
-    public void onUpdate() {
-        updatedAt = Instant.now();
-    }
 }

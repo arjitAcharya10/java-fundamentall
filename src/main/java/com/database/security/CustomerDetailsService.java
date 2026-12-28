@@ -16,8 +16,7 @@ public class CustomerDetailsService implements UserDetailsService {
     private final CustomerRepository customerRepository;
 
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Customer customer = customerRepository.findByEmail(email).orElseThrow(() ->
-                        new UsernameNotFoundException("Customer not found"));
+        Customer customer = customerRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Customer not found"));
         return User.builder().username(customer.getEmail())
                 .password(customer.getPassword())
                 .roles("USER")

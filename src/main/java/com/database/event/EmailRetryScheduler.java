@@ -17,9 +17,8 @@ public class EmailRetryScheduler {
     private final EmailLogRepository emailLogRepository;
     private final EmailProcessingService emailProcessingService;
 
-    @Scheduled(fixedDelay = 10000)
+    @Scheduled(fixedDelay = 300000) // 5 minutes
     public void retryEmails() {
-
         List<EmailLog> emailLogs = emailLogRepository.findTop50ByStatusAndNextRetryAtLessThanEqual(EmailStatus.RETRY, Instant.now());
         for (EmailLog emailLog : emailLogs) {
             emailProcessingService.processEmail(emailLog.getId());

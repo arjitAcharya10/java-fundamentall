@@ -1,8 +1,9 @@
 package com.database.controller;
 
-import com.database.common.ApiResponse;
-import com.database.dto.CreateCustomerRequest;
+import com.database.common.util.ApiResponse;
+import com.database.dto.user.CreateCustomerRequest;
 import com.database.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +20,7 @@ public class CustomerController {
     }
 
     @PostMapping("create")
-    public ResponseEntity<ApiResponse<?>> createCustomer(@RequestBody CreateCustomerRequest customer){
+    public ResponseEntity<ApiResponse<?>> createCustomer(@RequestBody @Valid CreateCustomerRequest customer){
         return ResponseEntity.ok(customerService.createCustomer(customer));
     }
 }

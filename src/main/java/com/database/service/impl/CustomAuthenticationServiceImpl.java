@@ -1,11 +1,11 @@
 package com.database.service.impl;
 
-import com.database.common.ApiResponse;
-import com.database.common.ResponseUtil;
-import com.database.common.UserTokenUtil;
-import com.database.dto.AuthenticateUserRequest;
-import com.database.dto.LogOutRequest;
-import com.database.dto.UserAuthenticationResponse;
+import com.database.common.util.ApiResponse;
+import com.database.common.util.ResponseUtil;
+import com.database.common.util.UserTokenUtil;
+import com.database.dto.user.AuthenticateUserRequest;
+import com.database.dto.user.LogOutRequest;
+import com.database.dto.user.UserAuthenticationResponse;
 import com.database.entity.Customer;
 import com.database.entity.UserToken;
 import com.database.repository.CustomerRepository;

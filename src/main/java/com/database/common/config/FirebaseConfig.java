@@ -17,8 +17,8 @@ public class FirebaseConfig {
     public FirebaseApp firebaseApp() throws IOException {
         String credentialsPath = "C:\\Users\\Lenovo\\Downloads\\database-426a3-firebase-adminsdk-fbsvc-2eb6c7e4a4.json";
         try (FileInputStream serviceAccount = new FileInputStream(credentialsPath)) {
-            FirebaseOptions options = FirebaseOptions.builder()
-                    .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+            FirebaseOptions options = FirebaseOptions.builder() //	Starts Firebase configuration
+                    .setCredentials(GoogleCredentials.fromStream(serviceAccount)) //Loads service account credentials
                     .setProjectId("database-426a3")
                     .build();
             return FirebaseApp.initializeApp(options);

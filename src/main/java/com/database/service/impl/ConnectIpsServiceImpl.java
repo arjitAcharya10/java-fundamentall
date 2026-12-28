@@ -1,37 +1,32 @@
 package com.database.service.impl;
 
-import com.database.dto.CreatePaymentRequest;
-import com.database.dto.DeductedPaymentRequest;
+import com.database.common.service.PaymentLogService;
+import com.database.common.util.ApiResponse;
+import com.database.common.util.ResponseUtil;
+import com.database.dto.user.CreatePaymentRequest;
+import com.database.dto.payment.DeductedPaymentRequest;
 import com.database.entity.Customer;
 import com.database.entity.Payment;
-import com.database.entity.PaymentLog;
 import com.database.enums.PaymentStatus;
 import com.database.repository.CustomerRepository;
-import com.database.repository.PaymentLogRepository;
 import com.database.repository.PaymentRepository;
 import com.database.service.PaymentService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.Optional;
-import java.util.UUID;
 
 @Service("CONNECT_IPS")
+@RequiredArgsConstructor
 public class ConnectIpsServiceImpl implements PaymentService {
 
    private final CustomerRepository customerRepository;
    private final PaymentRepository paymentRepository;
-   private final PaymentLogRepository paymentLogRepository;
+   private final PaymentLogService paymentLogService;
 
-    public ConnectIpsServiceImpl(CustomerRepository customerRepository, PaymentRepository paymentRepository, PaymentLogRepository paymentLogRepository) {
-        this.customerRepository = customerRepository;
-        this.paymentRepository = paymentRepository;
-        this.paymentLogRepository = paymentLogRepository;
-    }
 
     @Override
-    public Payment createPayment(CreatePaymentRequest request) {
+    public ApiResponse<?> createPayment(CreatePaymentRequest request) {
         Optional<Customer> customer = customerRepository.findByUniqueId(request.getUniqueId());
         if (customer.isEmpty()) {
             throw new RuntimeException("Customer not found");
@@ -44,21 +39,13 @@ public class ConnectIpsServiceImpl implements PaymentService {
         } else {
             payment.setBalance(payment.getBalance().add(request.getBalance()));
         }
-        Payment newPayment= paymentRepository.save(payment);
-        PaymentLog log = new PaymentLog();
-        log.setPayment(newPayment);
-        log.setAmount(request.getBalance());
-        log.setPaymentMethod("CONNECT_IPS");
-        log.setPaymentCase("INCOMING");
-        log.setTransactionUuid(UUID.randomUUID().toString());
-        log.setStatus(PaymentStatus.SUCCESS);
-        log.setCreatedAt(LocalDateTime.now());
-        paymentLogRepository.save(log);
-        return newPayment;
+        paymentRepository.save(payment);
+        paymentLogService.createPaymentLog(payment,request.getBalance(),"CONNECT_IPS","INCOMING",PaymentStatus.SUCCESS);
+        return ResponseUtil.getSuccessResponse( "Payment successfully completed :");
     }
 
     @Override
-    public Payment deductPayment(DeductedPaymentRequest request) {
+    public ApiResponse<?> deductPayment(DeductedPaymentRequest request) {
         Payment payment = paymentRepository.findByCustomerUniqueId(request.getUniqueId());
         if (payment == null) {
             throw new RuntimeException("Payment not found for customer");
@@ -68,16 +55,8 @@ public class ConnectIpsServiceImpl implements PaymentService {
             throw new RuntimeException("Deduction amount must be greater than zero");
         }
         payment.setBalance(payment.getBalance().subtract(request.getBalance()));
-        Payment savedPayment= paymentRepository.save(payment);
-        PaymentLog log = new PaymentLog();
-        log.setPayment(savedPayment);
-        log.setAmount(request.getBalance());
-        log.setPaymentMethod("CONNECT_IPS");
-        log.setPaymentCase("OUTGOING");
-        log.setTransactionUuid(UUID.randomUUID().toString());
-        log.setStatus(PaymentStatus.SUCCESS);
-        log.setCreatedAt(LocalDateTime.now());
-        paymentLogRepository.save(log);
-        return savedPayment;
+        paymentRepository.save(payment);
+        paymentLogService.createPaymentLog(payment,request.getBalance(),"CONNECT_IPS","OUTGOING",PaymentStatus.SUCCESS);
+        return ResponseUtil.getSuccessResponse("Payment successfully deducted:");
     }
 }

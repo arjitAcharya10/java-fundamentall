@@ -1,7 +1,7 @@
 package com.database.service;
 
-import com.database.common.ApiResponse;
+import com.database.common.util.ApiResponse;
 
 public interface CustomerTestService {
-    public ApiResponse<?> registerCustomersFromTest();
+    ApiResponse<?> registerCustomersFromTest();
 }

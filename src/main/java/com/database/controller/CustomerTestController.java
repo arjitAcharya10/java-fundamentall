@@ -1,6 +1,6 @@
 package com.database.controller;
 
-import com.database.common.ApiResponse;
+import com.database.common.util.ApiResponse;
 import com.database.service.CustomerTestService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -2,7 +2,6 @@
 -- changeset arjit.acharya:email_settings-insert-1
 -- preconditions onFail:CONTINUE onError:HALT
 
-
 INSERT INTO email_setting (config_key, config_value, description)
 VALUES
     ('MAX_RETRIES', '3', 'Maximum retries after the initial attempt'),

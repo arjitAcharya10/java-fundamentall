@@ -1,9 +1,7 @@
 package com.database.controller;
 
-import com.database.common.ApiResponse;
-import com.database.common.ResponseUtil;
-import com.database.dto.UpdatePaymentProviderRequest;
-import com.database.entity.PaymentProvider;
+import com.database.common.util.ApiResponse;
+import com.database.dto.payment.UpdatePaymentProviderRequest;
 import com.database.service.PaymentProviderService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

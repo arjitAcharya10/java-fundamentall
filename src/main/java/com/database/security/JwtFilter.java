@@ -1,7 +1,7 @@
 package com.database.security;
 
 
-import com.database.common.PublicUrls;
+import com.database.common.constant.PublicUrls;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -32,7 +32,7 @@ public class JwtFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         if (isPublicUrl(request.getRequestURI())) {
-            filterChain.doFilter(request, response);
+            filterChain.doFilter(request, response); //passes the request to the next security filter.
             return;
         }
         String authHeader = request.getHeader("Authorization");

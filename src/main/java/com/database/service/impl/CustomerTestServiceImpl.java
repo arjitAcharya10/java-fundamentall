@@ -1,8 +1,8 @@
 package com.database.service.impl;
 
-import com.database.common.ApiResponse;
-import com.database.common.ResponseUtil;
-import com.database.dto.CreateCustomerRequest;
+import com.database.common.util.ApiResponse;
+import com.database.common.util.ResponseUtil;
+import com.database.dto.user.CreateCustomerRequest;
 import com.database.entity.CustomerTest;
 import com.database.repository.CustomerTestRepository;
 import com.database.service.CustomerService;

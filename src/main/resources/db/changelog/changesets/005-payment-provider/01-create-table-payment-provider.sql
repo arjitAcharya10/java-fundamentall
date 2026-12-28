@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS payment_provider (
     unique_id     VARCHAR(255) NOT NULL UNIQUE,
     created_at    DATETIME NOT NULL,
     updated_at    DATETIME NOT NULL,
+
     CONSTRAINT pk_payment_provider PRIMARY KEY (id),
     CONSTRAINT uk_payment_provider_code UNIQUE (provider_code)
 );

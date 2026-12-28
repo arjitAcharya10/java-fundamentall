@@ -1,13 +1,10 @@
 package com.database.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 import java.math.BigDecimal;
 
-@Getter
-@Setter
+@Data
 @Entity
 @Table(name = "payment")
 public class Payment {
@@ -16,9 +13,8 @@ public class Payment {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @JoinColumn(name = "customer_id",referencedColumnName = "id", nullable = false)
-    @ManyToOne(fetch = FetchType.LAZY,optional = false)
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "customer_id", referencedColumnName = "id", nullable = false)
     private Customer customer;
 
     @Column(name = "balance",nullable = false)
