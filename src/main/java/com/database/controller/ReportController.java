@@ -13,8 +13,7 @@ public class ReportController {
     private final PaymentReportService reportService;
 
     @PostMapping("/payment/{paymentId}/send-email")
-    public ResponseEntity<String> sendPaymentReport(@PathVariable Integer paymentId, @RequestParam String email)
-            throws Exception {
+    public ResponseEntity<String> sendPaymentReport(@PathVariable Integer paymentId, @RequestParam String email) throws Exception {
         reportService.generateAndSendPaymentReport(paymentId, email);
         return ResponseEntity.ok("Payment report sent successfully");
     }

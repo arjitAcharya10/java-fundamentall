@@ -25,18 +25,18 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateAccessToken(Optional<Customer> userDetails) {
+    public String generateAccessToken(Customer userDetails) {
         return generateToken(userDetails, 24 * 60 * 60 * 1000L);
     }
 
-    public String generateRefreshToken(Optional<Customer> userDetails) {
+    public String generateRefreshToken(Customer userDetails) {
         return generateToken(userDetails, 2 * 24 * 60 * 60 * 1000L);
     }
 
-    private String generateToken(Optional<Customer> userDetails, long expirationTime) {
+    private String generateToken(Customer userDetails, long expirationTime) {
         long currentTime = System.currentTimeMillis();
         return Jwts.builder()
-                .subject(userDetails.get().getEmail())
+                .subject(userDetails.getEmail())
                 .issuedAt(new Date(currentTime))
                 .expiration(new Date(currentTime + expirationTime))
                 .signWith(getSigningKey())

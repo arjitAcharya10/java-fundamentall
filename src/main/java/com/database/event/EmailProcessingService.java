@@ -1,5 +1,6 @@
 package com.database.event;
 
+import com.database.common.exception.handler.NotFoundException;
 import com.database.common.service.MailService;
 import com.database.common.service.impl.EmailTemplateService;
 import com.database.common.dto.SendEmailRequest;
@@ -27,7 +28,7 @@ public class EmailProcessingService {
     @Transactional
     public void processEmail(Integer emailLogId) {
         EmailLog emailLog = emailLogRepository.findWithCustomerById(emailLogId)
-                .orElseThrow(() -> new RuntimeException("Email log not found"));
+                .orElseThrow(() -> new NotFoundException("Email log not found"));
 
         try {
             emailLog.setStatus(EmailStatus.PROCESSING);

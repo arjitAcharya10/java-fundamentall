@@ -19,7 +19,6 @@
 
     <title>
         <band height="160">
-
             <staticText>
                 <reportElement x="50" y="10" width="455" height="35"/>
                 <textElement textAlignment="Center">

@@ -1,5 +1,6 @@
 package com.database.service.impl;
 
+import com.database.common.exception.handler.NotFoundException;
 import com.database.common.util.ApiResponse;
 import com.database.common.util.ResponseUtil;
 import com.database.common.util.WebHookSender;
@@ -24,7 +25,7 @@ public class PaymentProviderServiceImpl implements PaymentProviderService {
     public ApiResponse<?> updatePaymentProvider(UpdatePaymentProviderRequest request) {
         PaymentProvider paymentProvider = paymentProviderRepository.findByUniqueId(request.getUniqueId());
         if (paymentProvider == null) {
-            throw new RuntimeException("Payment provider not found");
+            throw new NotFoundException("Payment provider not found");
         }
         paymentProvider.setProviderCode(request.getProviderCode());
         paymentProvider.setProviderName(request.getProviderName());

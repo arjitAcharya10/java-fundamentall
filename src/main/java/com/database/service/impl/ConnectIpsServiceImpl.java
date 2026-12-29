@@ -1,5 +1,7 @@
 package com.database.service.impl;
 
+import com.database.common.exception.handler.BadRequestException;
+import com.database.common.exception.handler.NotFoundException;
 import com.database.common.service.PaymentLogService;
 import com.database.common.util.ApiResponse;
 import com.database.common.util.ResponseUtil;
@@ -27,9 +29,12 @@ public class ConnectIpsServiceImpl implements PaymentService {
 
     @Override
     public ApiResponse<?> createPayment(CreatePaymentRequest request) {
+        if (request.getBalance() == null || request.getBalance().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BadRequestException("Payment amount must be greater than zero");
+        }
         Optional<Customer> customer = customerRepository.findByUniqueId(request.getUniqueId());
         if (customer.isEmpty()) {
-            throw new RuntimeException("Customer not found");
+            throw new NotFoundException("Customer not found with id: " + request.getUniqueId());
         }
         Payment payment = paymentRepository.findByCustomerUniqueId(request.getUniqueId());
         if (payment == null) {
@@ -46,13 +51,15 @@ public class ConnectIpsServiceImpl implements PaymentService {
 
     @Override
     public ApiResponse<?> deductPayment(DeductedPaymentRequest request) {
+        if (request.getBalance() == null || request.getBalance().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BadRequestException("Deduction amount must be greater than zero");
+        }
         Payment payment = paymentRepository.findByCustomerUniqueId(request.getUniqueId());
         if (payment == null) {
-            throw new RuntimeException("Payment not found for customer");
+            throw new NotFoundException("Payment not found for customer");
         }
-        if (request.getBalance() == null ||
-                request.getBalance().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Deduction amount must be greater than zero");
+        if (payment.getBalance().compareTo(request.getBalance()) < 0) {
+            throw new BadRequestException("Insufficient payment balance");
         }
         payment.setBalance(payment.getBalance().subtract(request.getBalance()));
         paymentRepository.save(payment);

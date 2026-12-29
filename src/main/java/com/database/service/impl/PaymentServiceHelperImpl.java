@@ -1,5 +1,6 @@
 package com.database.service.impl;
 
+import com.database.common.exception.handler.BadRequestException;
 import com.database.entity.PaymentProvider;
 import com.database.repository.PaymentProviderRepository;
 import com.database.service.PaymentHelperService;
@@ -20,7 +21,7 @@ public class PaymentServiceHelperImpl implements PaymentHelperService {
     @Override
     public PaymentService getPaymentService(String transferType, BigDecimal amount) {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
+            throw new BadRequestException("Amount must be greater than zero");
         }
         String providerCode;
         if (transferType != null && !transferType.isBlank()) {
@@ -29,14 +30,14 @@ public class PaymentServiceHelperImpl implements PaymentHelperService {
             providerCode = "KHALTI";
         } else {
             PaymentProvider defaultProvider = paymentProviderRepository.findFirstByIsDefaultTrue().orElseThrow(() ->
-                    new IllegalStateException("No enabled default payment provider available"));
+                    new BadRequestException("No enabled default payment provider available"));
             providerCode = defaultProvider.getProviderCode();
         }
         PaymentProvider selectedProvider = paymentProviderRepository.findByProviderCodeAndEnabledTrue(providerCode).orElseThrow(() ->
-                new IllegalArgumentException("Payment provider is invalid or disabled: " + providerCode));
+                new BadRequestException("Payment provider is invalid or disabled: " + providerCode));
         PaymentService paymentService = paymentServices.get(selectedProvider.getProviderCode());
         if (paymentService == null) {
-            throw new IllegalStateException("Payment service implementation not found: " + selectedProvider.getProviderCode());
+            throw new BadRequestException("Payment service implementation not found: " + selectedProvider.getProviderCode());
         }
         return paymentService;
     }

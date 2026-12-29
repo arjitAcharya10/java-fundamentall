@@ -17,7 +17,7 @@ public class CustomerTestController {
         this.customerTestService = customerTestService;
     }
 
-    @GetMapping("/register-from-test")
+    @GetMapping("/register/bulk")
     public ResponseEntity<ApiResponse<?>> registerFromTest() {
      return ResponseEntity.ok(customerTestService.registerCustomersFromTest());
     }

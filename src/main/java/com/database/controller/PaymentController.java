@@ -29,7 +29,7 @@ public class PaymentController {
     }
 
     @PostMapping("/deduct")
-    public ResponseEntity<ApiResponse<?>> deductPayment(@RequestBody DeductedPaymentRequest request) {
+    public ResponseEntity<ApiResponse<?>> deductPayment(@Valid @RequestBody DeductedPaymentRequest request) {
         PaymentService service = paymentServiceHelper.getPaymentService(request.getTransferType(), request.getBalance());
         return ResponseEntity.ok(service.deductPayment(request));
     }
