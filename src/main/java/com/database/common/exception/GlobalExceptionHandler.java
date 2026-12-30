@@ -39,5 +39,4 @@ public class GlobalExceptionHandler {
         ApiResponse<?> apiResponse = ResponseUtil.getUnAuthorized(ex.getMessage());
         return new ResponseEntity<>(apiResponse, HttpStatus.UNAUTHORIZED);
     }
-
 }

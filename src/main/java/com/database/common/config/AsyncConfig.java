@@ -13,7 +13,6 @@ public class AsyncConfig {
 
     @Bean(name = "emailExecutor") //tells Spring to create and register a thread pool as a Spring Bean with the name emailExecutor.
     public Executor emailExecutor() {
-
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
         executor.setCorePoolSize(5); //core size used 100/5 -95 pending
         executor.setMaxPoolSize(10); //The Maximum core size is 10
